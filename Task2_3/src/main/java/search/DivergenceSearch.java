@@ -160,7 +160,7 @@ public final class DivergenceSearch {
         int limit = Math.min(topN, all.size());
         return List.copyOf(all.subList(0, limit));
     }
-    
+
     private ProfileScore evaluateOne(List<Candidate> candidates, int ballotCount, long profileSeed) {
         Random rnd = new Random(profileSeed);
         List<Ballot> profile = generator.generate(candidates, ballotCount, rnd);
@@ -173,21 +173,12 @@ public final class DivergenceSearch {
         Map<String, String> outcomes = new LinkedHashMap<>();
         Set<String> distinct = new HashSet<>();
         for (VotingMethod m : methods) {
-            String key = outcomeKey(m.count(election));
+            String key = DivergenceScoreCalculator.outcomeKey(m.count(election));
             outcomes.put(m.name(), key);
             distinct.add(key);
         }
 
         return new ProfileScore(profile, distinct.size(), outcomes);
-    }
-
-    /** Строковый ключ исхода: "A", "НИЧЬЯ:{A,B}", "ЦИКЛ". */
-    public static String outcomeKey(Result r) {
-        if (r == null) throw new IllegalArgumentException("result is null");
-        if (r.isCondorcetCycle()) return "ЦИКЛ";
-        if (r.hasSingleWinner()) return r.singleWinner().id();
-        List<String> ids = r.winners().stream().map(Candidate::id).sorted().toList();
-        return "НИЧЬЯ:{" + String.join(",", ids) + "}";
     }
 
     private static List<List<Candidate>> permutations(List<Candidate> items) {
