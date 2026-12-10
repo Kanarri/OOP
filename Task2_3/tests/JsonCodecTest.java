@@ -7,7 +7,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ElectionJsonCodecTest {
+class JsonCodecTest {
 
     private final Candidate a = new Candidate("A", "Аня");
     private final Candidate b = new Candidate("B", "Боря");
