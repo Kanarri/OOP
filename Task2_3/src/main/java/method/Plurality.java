@@ -16,7 +16,7 @@ import java.util.*;
 public final class Plurality implements VotingMethod {
     @Override
     public String name() {
-        return "Относительное большинство";
+        return "Относ. большинство";
     }
 
     @Override
