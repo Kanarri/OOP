@@ -1,4 +1,4 @@
-package monotonocity;
+package monotonicity;
 
 import model.Ballot;
 import model.Candidate;
