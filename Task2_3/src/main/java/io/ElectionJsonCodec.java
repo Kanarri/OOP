@@ -24,7 +24,6 @@ public final class ElectionJsonCodec {
         this.mapper = mapper;
     }
 
-    // ---------- сериализация ----------
 
     public String toJson(Election election) throws IOException {
         if (election == null) throw new IllegalArgumentException("election is null");
@@ -45,8 +44,6 @@ public final class ElectionJsonCodec {
         return new ElectionJson(candidates, ballots);
     }
 
-    // ---------- десериализация ----------
-
     public Election fromJson(String json) throws IOException {
         if (json == null || json.isBlank())
             throw new IllegalArgumentException("json is null or blank");
@@ -61,7 +58,6 @@ public final class ElectionJsonCodec {
         if (dto.ballots() == null || dto.ballots().isEmpty())
             throw new IllegalArgumentException("ballots is null or empty");
 
-        // 1. собрать Candidate и карту id -> Candidate
         Map<String, Candidate> byId = new LinkedHashMap<>();
         List<Candidate> candidates = new ArrayList<>();
         for (ElectionJson.CandidateJson cj : dto.candidates()) {
@@ -73,7 +69,6 @@ public final class ElectionJsonCodec {
             candidates.add(c);
         }
 
-        // 2. резолвить id -> Candidate в каждом бюллетене
         List<Ballot> ballots = new ArrayList<>();
         for (ElectionJson.BallotJson bj : dto.ballots()) {
             if (bj == null || bj.ranking() == null || bj.ranking().isEmpty())

@@ -13,7 +13,6 @@ public final class DivergenceScoreCalculator {
     public static String outcomeKey(Result r) {
         if (r.isCondorcetCycle()) return "ЦИКЛ";
         if (r.hasSingleWinner()) return r.singleWinner().id();
-        // ничья — сортируем id, чтобы порядок не влиял
         List<String> ids = r.winners().stream().map(Candidate::id).sorted().toList();
         return "НИЧЬЯ:" + String.join(",", ids);
     }
