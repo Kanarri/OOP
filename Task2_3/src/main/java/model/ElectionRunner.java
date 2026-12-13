@@ -1,7 +1,6 @@
-package runner;
+package model;
 
 import method.VotingMethod;
-import model.Election;
 import result.Result;
 
 import java.util.*;

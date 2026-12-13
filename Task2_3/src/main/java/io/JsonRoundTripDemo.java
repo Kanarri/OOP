@@ -2,7 +2,7 @@ package io;
 
 import method.*;
 import model.*;
-import runner.ElectionRunner;
+import model.ElectionRunner;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
